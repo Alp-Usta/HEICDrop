@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 APP="HEICDrop.app"
 rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS"; cp Info.plist "$APP/Contents/"
 swiftc -O -parse-as-library HEICDrop.swift -o "$APP/Contents/MacOS/HEICDrop" \
-  -framework Cocoa -framework ImageIO -framework ServiceManagement
+  -framework Cocoa -framework ImageIO -framework AVFoundation -framework ServiceManagement
 codesign --force --sign - "$APP"
 echo "Built $APP"
 if [[ "${1:-}" == "--install" ]]; then
